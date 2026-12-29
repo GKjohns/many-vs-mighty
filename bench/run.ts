@@ -2,15 +2,18 @@
 //   npx tsx bench/run.ts --phase main --cap 55            run / resume the main matrix
 //   npx tsx bench/run.ts --phase main --dry               print the matrix + projected cost, write idle status
 //   npx tsx bench/run.ts --phase calibrate --models a,b --harness single-low --samples 3 --levels 1-6 [--families x,y] [--inst 3] --cap 8
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
+//   npx tsx bench/run.ts --set gen --phase main --cap 39.5  model generations (bench/generations.ts) on the same 60 tasks
+//   npx tsx bench/run.ts --set gen --phase calibrate --models a,b --harness single-low,single-high --tasks id1,id2,id3
+import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import pLimit from 'p-limit'
 import type { CallRow, Family, Reasoning, RunRow, Status, StatusCell, Task } from '../shared/types'
 import { MODELS, MODEL_BY_ID, DECISION_SHORT } from './models'
-import { Ledger, StopError } from './llm'
+import { Ledger, StopError, isTerminal } from './llm'
 import { appendRun, harnessCalls, runHarness, HYBRID_JUDGE } from './harnesses'
 import { FAMILIES, GENERATORS, makeTask } from './tasks/index'
 import { mainMatrix, SPEC, TRIMMED, STRETCH_PLAN, type ConfigPlan } from './matrix'
+import { GENERATIONS, GEN_BY_ID, genMatrix } from './generations'
 
 process.loadEnvFile('.env')
 
@@ -27,11 +30,17 @@ if (STRETCH) {
   if (!process.env.AI_GATEWAY_API_KEY_STRETCH) throw new Error('AI_GATEWAY_API_KEY_STRETCH missing in .env')
   process.env.AI_GATEWAY_API_KEY = process.env.AI_GATEWAY_API_KEY_STRETCH
 }
-const BASE = STRETCH ? 'data/stretch' : 'data'
+// --set gen: older generations of the same product lines on the core tasks (data/tasks.json). Own key, own data
+// dir (data/gen), single-low / single-high only, $39.50 for calibration and main run together.
+const GEN = opt('set') === 'gen'
+if (GEN) {
+  if (!process.env.AI_GATEWAY_API_KEY_GEN) throw new Error('AI_GATEWAY_API_KEY_GEN missing in .env')
+  process.env.AI_GATEWAY_API_KEY = process.env.AI_GATEWAY_API_KEY_GEN
+}
+const BASE = STRETCH ? 'data/stretch' : GEN ? 'data/gen' : 'data'
 const DIR = phase === 'calibrate' ? BASE + '/.calibration' : BASE
 const CAL_DIR = BASE + '/.calibration'
-const HARD_CAP = STRETCH ? (phase === 'calibrate' ? 6 : 17) : Infinity
-const capUsd = Math.min(HARD_CAP, Number(opt('cap', STRETCH ? String(HARD_CAP) : phase === 'calibrate' ? '8' : '55')))
+const TASKS_FILE = GEN ? 'data/tasks.json' : join(BASE, 'tasks.json')
 const only = opt('only')
 const planName = opt('plan', 'trimmed')! // 'trimmed' (default, fits the budget) or 'spec' (the matrix as briefed)
 const conc = { big: Number(opt('conc-big', '8')), mid: Number(opt('conc-mid', '8')), small: Number(opt('conc-small', '12')) }
@@ -45,6 +54,20 @@ const readJsonl = <T>(f: string): T[] => existsSync(f)
       }
     })
   : []
+
+// the gen main run and its calibration share one key: what calibration spent comes off the main run's cap
+const genCalSpend = GEN && phase === 'main' ? readJsonl<CallRow>(join(CAL_DIR, 'calls.jsonl')).reduce((s, c) => s + (c.costUsd || 0), 0) : 0
+const HARD_CAP = STRETCH ? (phase === 'calibrate' ? 6 : 17) : GEN ? (phase === 'calibrate' ? 4 : 39.5 - genCalSpend) : Infinity
+const capUsd = Math.min(HARD_CAP, Number(opt('cap', STRETCH || GEN ? '1e9' : phase === 'calibrate' ? '8' : '55')) - genCalSpend)
+if (GEN && !flag('dry')) {
+  // data/gen/run.log: the gen set keeps its own log next to its data
+  mkdirSync(BASE, { recursive: true })
+  const log = console.log
+  console.log = (...a: unknown[]) => {
+    log(...a)
+    appendFileSync(join(BASE, 'run.log'), a.join(' ') + '\n')
+  }
+}
 
 interface Job { config: string, model: string, harness: string, task: Task, trial: number, late?: boolean }
 
@@ -61,7 +84,7 @@ function jobsFor(configs: ConfigPlan[], tasks: Task[]): Job[] {
   const byModel = new Map<string, Job[][]>()
   for (const c of configs) {
     const list: Job[] = []
-    for (let trial = 0; trial < c.trials; trial++) for (const task of order) list.push({ config: `${c.model}|${c.harness}`, model: c.model, harness: c.harness, task, trial, late: c.late })
+    for (let trial = 0; trial < c.trials; trial++) for (const task of c.half ? order.filter(t => Number(t.id.split('-').pop()) <= 2) : order) list.push({ config: `${c.model}|${c.harness}`, model: c.model, harness: c.harness, task, trial, late: c.late })
     if (!byModel.has(c.model)) byModel.set(c.model, [])
     byModel.get(c.model)!.push(list)
   }
@@ -74,13 +97,26 @@ function jobsFor(configs: ConfigPlan[], tasks: Task[]): Job[] {
 }
 
 function calibrationPlan(): { configs: ConfigPlan[], tasks: Task[] } {
+  const pool = GEN ? GENERATIONS : MODELS
   const models = (opt('models') ?? '').split(',').filter(Boolean).map((s) => {
-    const m = MODELS.find(x => x.id === s) ?? MODELS.find(x => x.id.endsWith('/' + s)) ?? MODELS.find(x => x.id.includes(s))
+    const m = pool.find(x => x.id === s) ?? pool.find(x => x.id.endsWith('/' + s)) ?? pool.find(x => x.id.includes(s))
     if (!m) throw new Error(`unknown model ${s}`)
     return m.id
   })
   const harnesses = (opt('harness', 'single-low')!).split(',')
   const samples = Number(opt('samples', '1'))
+  if (GEN) {
+    // gen calibration runs on a few of the frozen core tasks themselves (--tasks), so its rows compare one to one
+    // with the rows the current models already have in data/
+    const ids = (opt('tasks') ?? '').split(',').filter(Boolean)
+    const frozen: Task[] = JSON.parse(readFileSync(TASKS_FILE, 'utf8'))
+    const tasks = ids.map((id) => {
+      const t = frozen.find(x => x.id === id)
+      if (!t) throw new Error(`unknown task ${id}`)
+      return t
+    })
+    return { configs: models.flatMap(model => harnesses.map(harness => ({ model, harness, trials: samples }))), tasks }
+  }
   const [lo, hi] = (opt('levels', '1-6')!).split('-').map(Number) as [number, number]
   const fams = (opt('families') ?? FAMILIES.join(',')).split(',') as Family[]
   const nInst = Number(opt('inst', '3'))
@@ -167,6 +203,28 @@ function buildEstimator() {
   return est
 }
 
+// gen set: a model's mean cost on the calibration tasks, times (60-task mean / mean on those same tasks) of the
+// newest model of its lineage, which data/runs.jsonl already has on all 60. No reference rows: the plain mean.
+function genEstimator() {
+  const cal = readJsonl<CallRow>(join(CAL_DIR, 'calls.jsonl')).filter(c => c.ok || isTerminal(c))
+  const core = readJsonl<RunRow>('data/runs.jsonl')
+  const mean = (xs: number[]) => xs.reduce((s, x) => s + x, 0) / (xs.length || 1)
+  return (model: string, arm: string): { cost: number, secs: number } => {
+    const def = GEN_BY_ID[model]!
+    const harness = arm === 'single-default' ? 'single-low' : arm // calibrated with the (ignored) parameter set to low
+    const mine = cal.filter(c => c.model === model && c.harness === harness)
+    if (!mine.length) return { cost: (2000 * def.inPerM + 8000 * def.outPerM) / 1e6, secs: 60 }
+    const ids = new Set(mine.map(c => c.taskId))
+    const cur = GENERATIONS.find(g => g.current && g.lineage === def.lineage)!.id
+    let ref = core.filter(r => r.model === cur && r.harness === harness)
+    if (!ref.length) ref = core.filter(r => r.model === cur && r.harness.startsWith('single-'))
+    if (def.half) ref = ref.filter(r => Number(r.taskId.split('-').pop()) <= 2)
+    const on = ref.filter(r => ids.has(r.taskId))
+    const k = on.length ? { cost: mean(ref.map(r => r.costUsd)) / mean(on.map(r => r.costUsd)), secs: mean(ref.map(r => r.wallMs)) / mean(on.map(r => r.wallMs)) } : { cost: 1, secs: 1 }
+    return { cost: mean(mine.map(c => c.costUsd)) * k.cost, secs: mean(mine.map(c => c.latencyMs)) / 1000 * k.secs }
+  }
+}
+
 function projectRun(est: ReturnType<typeof buildEstimator>, j: Job): { cost: number, calls: number, secs: number } {
   const lad = j.task.meta?.ladder, f = j.task.family
   const h = j.harness
@@ -193,9 +251,9 @@ async function main() {
   let configs: ConfigPlan[], tasks: Task[]
   if (phase === 'calibrate') ({ configs, tasks } = calibrationPlan())
   else {
-    if (!existsSync(join(BASE, 'tasks.json'))) throw new Error(join(BASE, 'tasks.json') + ' missing: run npx tsx bench/freeze.ts')
-    tasks = JSON.parse(readFileSync(join(BASE, 'tasks.json'), 'utf8'))
-    configs = mainMatrix(STRETCH ? STRETCH_PLAN : planName === 'spec' ? SPEC : TRIMMED)
+    if (!existsSync(TASKS_FILE)) throw new Error(TASKS_FILE + ' missing: run npx tsx bench/freeze.ts')
+    tasks = JSON.parse(readFileSync(TASKS_FILE, 'utf8'))
+    configs = GEN ? genMatrix() : mainMatrix(STRETCH ? STRETCH_PLAN : planName === 'spec' ? SPEC : TRIMMED)
   }
   if (only) configs = configs.filter(c => `${c.model}|${c.harness}`.includes(only))
   const jobs = jobsFor(configs, tasks)
@@ -203,9 +261,10 @@ async function main() {
   const doneRuns = new Map<string, RunRow>(readJsonl<RunRow>(runsFile).map(r => [r.id, r]))
   const ledger = new Ledger({ dir: DIR, capUsd, conc, ...(STRETCH ? { maxOutputTokens: 64000, timeoutMs: 900_000, longCalls: true } : {}) })
   const est = buildEstimator()
+  const genEst = genEstimator()
 
   const cells = new Map<string, StatusCell>()
-  for (const c of configs) cells.set(`${c.model}|${c.harness}`, { config: `${c.model}|${c.harness}`, model: c.model, harness: c.harness, planned: c.trials * tasks.length, done: 0, correct: 0, costUsd: 0 })
+  for (const c of configs) cells.set(`${c.model}|${c.harness}`, { config: `${c.model}|${c.harness}`, model: c.model, harness: c.harness, planned: jobs.filter(j => j.config === `${c.model}|${c.harness}`).length, done: 0, correct: 0, costUsd: 0 })
   const jobIds = new Set(jobs.map(j => `${j.task.id}|${j.config}|${j.trial}`))
   for (const r of doneRuns.values()) {
     const c = cells.get(r.config)
@@ -219,7 +278,7 @@ async function main() {
   const proj = new Map<string, { cost: number, calls: number, secs: number, runs: number }>()
   let plannedCalls = 0
   for (const j of jobs) {
-    const p = projectRun(est, j)
+    const p = GEN ? { ...genEst(j.model, j.harness), calls: 1 } : projectRun(est, j)
     const a = proj.get(j.config) ?? { cost: 0, calls: 0, secs: 0, runs: 0 }
     a.cost += p.cost
     a.calls += p.calls
@@ -269,7 +328,7 @@ async function main() {
     return
   }
 
-  if (phase === 'main') console.log('plan: ' + planName + '  cap $' + capUsd + '  runs to do ' + todo.length + '/' + jobs.length)
+  if (phase === 'main') console.log('plan: ' + (GEN ? 'gen' : planName) + '  cap $' + capUsd + '  runs to do ' + todo.length + '/' + jobs.length)
   const timer = setInterval(writeStatus, 2000)
   let sigints = 0
   process.on('SIGINT', () => {

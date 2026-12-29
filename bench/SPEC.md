@@ -93,3 +93,30 @@ max, sequential as the sum).
 The runner is resumable and idempotent: every call has a deterministic key (task, model, harness, trial, step) and a
 rerun never repeats a call that already succeeded. Every gateway call has a timeout and bounded retries. The runner
 stops itself when recorded spend reaches its cap.
+
+## Generations set (`--set gen`, added 2026-12-29)
+
+A second question on the same 60 tasks: when a vendor ships a newer model in the same product line, do accuracy,
+tokens per task, seconds per task and dollars per task all improve together?
+
+- **Models.** `bench/generations.ts` lists five lineages (Claude Haiku, Claude Sonnet, OpenAI small, OpenAI mid,
+  Gemini Flash) with every older generation that was run, its release date, the URL the date came from, list
+  prices, and whether the model has a reasoning setting. Flagship lines (Opus, Astra, Gemini Pro) are listed for
+  the record and not run. Release dates and prices are the gateway's (`GET /v1/models`, fields `released` and
+  `pricing`).
+- **The current model of each lineage is not re-run.** Its rows are the single-call rows already in
+  `data/runs.jsonl` from the core run, collected one to two days earlier.
+- **Harnesses.** `single-low` and `single-high` only, one trial per task. Models with no reasoning setting run one
+  arm, `single-default`, with the parameter left out (two trials for the two cheapest). Gemini Flash runs low only,
+  because the current Flash has no `single-high` rows.
+- **Half set.** Models projected above about $4 for 60 tasks run on 30: instances 01 and 02 of every
+  family x level (`half: true`). Any comparison inside a lineage that has a half-set model uses those same 30 tasks
+  for every model in it, the current one included.
+- **Late arms.** Arms marked `late` start only after every other run has finished, so the spend cap cuts them
+  first.
+- **Budget.** Its own gateway key (`AI_GATEWAY_API_KEY_GEN`). Hard cap $39.50 for calibration and main run
+  together; calibration spend is subtracted from the main run's cap.
+- **Files.** `data/gen/calls.jsonl`, `runs.jsonl`, `status.json`, `run.log`, `findings.md`, and
+  `data/gen/.calibration/` (three frozen tasks per model). Same row types as the core set.
+- **Summary.** `bench/gen_summary.ts` computes the per-lineage table; `bench/blog_export.ts` writes it under the
+  `generations` key.

@@ -187,8 +187,10 @@ export class Ledger {
         } else {
           // No temperature (Claude 5 / GPT-6 reject it). maxOutputTokens is generous: reasoning counts against it.
           const r = await generateText({
-            model: this.opts.longCalls ? longModel(spec.model) : spec.model, instructions: spec.instructions, prompt: spec.prompt, reasoning: spec.reasoning,
-            maxOutputTokens: this.opts.maxOutputTokens ?? 32000, maxRetries: 0, abortSignal: AbortSignal.timeout(timeoutMs)
+            model: this.opts.longCalls ? longModel(spec.model) : spec.model, instructions: spec.instructions, prompt: spec.prompt,
+            // `single-default` (gen set, models without a reasoning setting): the parameter is left out
+            ...(spec.harness === 'single-default' ? {} : { reasoning: spec.reasoning }),
+            maxOutputTokens: Math.min(this.opts.maxOutputTokens ?? 32000, def.maxOutputTokens ?? Infinity), maxRetries: 0, abortSignal: AbortSignal.timeout(timeoutMs)
           })
           text = r.text ?? ''
           finish = r.finishReason

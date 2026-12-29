@@ -1,0 +1,22 @@
+{
+ "phase": "done",
+ "startedAt": 1798565969757,
+ "updatedAt": 1798565987932,
+ "plannedCalls": 3,
+ "doneCalls": 99,
+ "inFlight": 0,
+ "errors": 0,
+ "spendUsd": 3.7620715500000004,
+ "capUsd": 3.98,
+ "cells": [
+  {
+   "config": "openai/gpt-4o|single-high",
+   "model": "openai/gpt-4o",
+   "harness": "single-high",
+   "planned": 3,
+   "done": 3,
+   "correct": 0,
+   "costUsd": 0.029062499999999998
+  }
+ ]
+}

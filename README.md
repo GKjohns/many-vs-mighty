@@ -2,7 +2,7 @@
 
 When does one call to a frontier LLM beat many calls to cheaper LLMs arranged in a harness? This repo is an experiment on that one question, measured in dollars and wall-clock seconds. It runs 60 generated, code-checked reasoning puzzles against 13 language models in three price tiers, alone and wrapped in harnesses (majority vote, critique and revise, verify and retry, mixture of agents, judge, decision-model selector), and records every call in plaintext JSONL. A Nuxt viewer charts the results and a small SQL tool queries them.
 
-Write-up: https://www.kylejohnson.ai/blog/many-vs-mighty
+Write-up: https://www.kylejohnson.ai/blog/cost-of-not-upgrading
 
 ## What was found
 
@@ -142,6 +142,23 @@ Big models get exactly one call per task. That is the bar. Everything else is a 
 
 The full matrix as first planned projected to about $545, so the run uses a trimmed matrix (`TRIMMED` in [`bench/matrix.ts`](bench/matrix.ts), with the reasons for each cut in the comments). Not every model runs every harness.
 
+## Generations: what an upgrade buys
+
+A second, smaller experiment on the same 60 tasks. It asks whether a newer model in the same product line is more accurate, uses fewer tokens, answers faster and costs less per task all at once, or trades some of these against others.
+
+- **What was run.** 20 older models in five lines (Claude Haiku, Claude Sonnet, OpenAI small, OpenAI mid, Gemini Flash), released between May 2024 and September 2026, one call per task at low and high reasoning. 1,380 runs, $35.55 including calibration, on 2026-12-29. The current model of each line is not re-run; its rows come from the core run. Nine expensive older models ran on a fixed 30-task half, and comparisons inside those lines use the same 30 tasks for every model.
+- **The headline.** Only 3 of 20 consecutive upgrades improved accuracy, tokens, time and cost together. Five more got cheaper and faster with accuracy flat. The other 12 traded something: early releases bought accuracy with more thinking and higher cost per task, some late ones bought efficiency with lower accuracy at the low setting. Efficiency gains came in one or two releases per line, not gradually. And "low reasoning" shrank across generations: GPT-6.2 Sol at low spends one fifteenth of the reasoning tokens GPT-5 did, at the same accuracy.
+- **Read more.** [`data/gen/findings.md`](data/gen/findings.md) has the tables, the upgrade-by-upgrade verdicts, the price against tokens split, failure counts and caveats. The model list, release dates and their sources are in [`bench/generations.ts`](bench/generations.ts).
+
+Rerun or extend it (needs `AI_GATEWAY_API_KEY_GEN` in `.env`; with the shipped data there is nothing left to run):
+
+```bash
+npx tsx bench/run.ts --set gen --phase main --dry --cap 39.5   # the plan and its projected cost
+npx tsx bench/run.ts --set gen --phase main --cap 39.5         # run or resume; the cap includes calibration spend
+npx tsx bench/query.ts --gen "select model, harness, count(*) n, round(avg(correct)*100) acc, round(avg(costUsd),4) usd from runs group by 1,2"
+npx tsx bench/gen_summary.ts > gen.json && python3 bench/gen_analysis.py gen.json   # the tables in the findings
+```
+
 ## Run it
 
 You need Node 22 (tested on 22.23; the query tool uses the built-in `node:sqlite`) and a Vercel AI Gateway API key.
@@ -175,7 +192,7 @@ npx tsx bench/query.ts "select model, harness, count(*) runs, round(avg(correct)
 npx tsx bench/query.ts "select family, level, round(avg(correct)*100,1) acc, count(*) n from runs where model='anthropic/claude-haiku-5.5' and harness='single-low' group by 1,2 order by 1,2"
 ```
 
-Add `--cal` to query the calibration data in `data/.calibration` instead. `npm run bench:sql -- "<sql>"` is the same tool.
+Add `--cal` to query the calibration data in `data/.calibration` instead. Add `--gen` to query the generations set in `data/gen`. `npm run bench:sql -- "<sql>"` is the same tool.
 
 ### Rerun the experiment
 
@@ -221,6 +238,7 @@ Everything is plaintext under `data/`. Types are in [`shared/types.ts`](shared/t
 | `findings.md` | The written analysis |
 | `.calibration/` | The same files for the calibration pass |
 | `stretch/.calibration/` | The probe runs for the harder set that was not run (see caveats) |
+| `gen/` | The generations set: `calls.jsonl`, `runs.jsonl`, `status.json`, `findings.md`, and its own `.calibration/` |
 
 Cost per call is the gateway-reported cost when present, otherwise tokens times the price table. Wall-clock for a run is its critical path: parallel calls count as the slowest one, sequential calls add up.
 

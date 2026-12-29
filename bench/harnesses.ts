@@ -168,6 +168,7 @@ export async function runHarness(ledger: Ledger, task: Task, model: string, harn
   } else {
     switch (harness) {
       case 'single-low':
+      case 'single-default': // gen set: no reasoning parameter is sent (see llm.ts); rows carry reasoning 'low' as a placeholder
         o = await single(ctx, 'low')
         break
       case 'single-medium':

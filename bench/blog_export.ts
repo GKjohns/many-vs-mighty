@@ -1,6 +1,8 @@
 // Export the numbers the blog post's figures read: npx tsx bench/blog_export.ts <out.json>
 // Needs the viewer running (npm run dev) for /api/summary; reads data/tasks.json and data/runs.jsonl directly.
+// `generations` (the gen set, data/gen) is added as its own top-level key; see bench/gen_summary.ts.
 import { readFileSync, writeFileSync } from 'node:fs'
+import { genSummary } from './gen_summary'
 
 const out = process.argv[2]
 if (!out) {
@@ -68,5 +70,5 @@ const never = models.map((m) => {
 })
 
 const status = JSON.parse(readFileSync('data/status.json', 'utf8')) as { spendUsd?: number, spend?: number }
-writeFileSync(out, JSON.stringify({ exported: new Date().toISOString().slice(0, 10), nTasks: tasks.length, nRuns: runs.length, spendUsd: status.spendUsd ?? status.spend ?? null, families: s.summary.families, models, configs, examples, never }, null, 1))
+writeFileSync(out, JSON.stringify({ exported: new Date().toISOString().slice(0, 10), nTasks: tasks.length, nRuns: runs.length, spendUsd: status.spendUsd ?? status.spend ?? null, families: s.summary.families, models, configs, examples, never, generations: genSummary() }, null, 1))
 console.log(`wrote ${out}: ${configs.length} configs, ${examples.length} example tasks`)

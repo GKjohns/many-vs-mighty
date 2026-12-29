@@ -13,6 +13,7 @@ export interface ModelDef {
   tier: Tier
   inPerM: number // USD per million input tokens
   outPerM: number
+  maxOutputTokens?: number // only when the model's output limit is below the runner's 32k cap
 }
 
 export interface Task {

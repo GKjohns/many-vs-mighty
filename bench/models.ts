@@ -1,5 +1,6 @@
 // Model list for Many vs Mighty. Dependency-free on purpose: the site imports this file.
 import type { ModelDef } from '../shared/types'
+import { GENERATIONS } from './generations'
 
 export const MODELS: ModelDef[] = [
   { id: 'anthropic/claude-fable-5.2', label: 'Fable 5.2', vendor: 'anthropic', tier: 'big', inPerM: 8, outPerM: 40 },
@@ -30,4 +31,5 @@ export const DECISION_SHORT: Record<string, string> = {
   'google/gemini-decision-2': 'gemini-decision'
 }
 
-export const MODEL_BY_ID: Record<string, ModelDef> = Object.fromEntries(MODELS.map(m => [m.id, m]))
+// lookups also cover the older generations of the gen set (bench/generations.ts); MODELS itself stays the core list
+export const MODEL_BY_ID: Record<string, ModelDef> = Object.fromEntries([...GENERATIONS, ...MODELS].map(m => [m.id, m]))

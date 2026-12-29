@@ -1,0 +1,247 @@
+{
+ "phase": "done",
+ "startedAt": 1798566250976,
+ "updatedAt": 1798568552991,
+ "plannedCalls": 1380,
+ "doneCalls": 1380,
+ "inFlight": 0,
+ "errors": 15,
+ "spendUsd": 31.784330800000003,
+ "capUsd": 35.63792845,
+ "cells": [
+  {
+   "config": "anthropic/claude-haiku-4.5|single-low",
+   "model": "anthropic/claude-haiku-4.5",
+   "harness": "single-low",
+   "planned": 30,
+   "done": 30,
+   "correct": 12,
+   "costUsd": 0.928807
+  },
+  {
+   "config": "anthropic/claude-haiku-4.5|single-high",
+   "model": "anthropic/claude-haiku-4.5",
+   "harness": "single-high",
+   "planned": 30,
+   "done": 30,
+   "correct": 20,
+   "costUsd": 2.1915649999999998
+  },
+  {
+   "config": "anthropic/claude-sonnet-4.5|single-low",
+   "model": "anthropic/claude-sonnet-4.5",
+   "harness": "single-low",
+   "planned": 30,
+   "done": 30,
+   "correct": 22,
+   "costUsd": 2.987886
+  },
+  {
+   "config": "anthropic/claude-sonnet-4.6|single-low",
+   "model": "anthropic/claude-sonnet-4.6",
+   "harness": "single-low",
+   "planned": 30,
+   "done": 30,
+   "correct": 25,
+   "costUsd": 2.508705
+  },
+  {
+   "config": "anthropic/claude-sonnet-5|single-low",
+   "model": "anthropic/claude-sonnet-5",
+   "harness": "single-low",
+   "planned": 30,
+   "done": 30,
+   "correct": 23,
+   "costUsd": 1.9886840000000001
+  },
+  {
+   "config": "anthropic/claude-sonnet-5.5|single-low",
+   "model": "anthropic/claude-sonnet-5.5",
+   "harness": "single-low",
+   "planned": 60,
+   "done": 60,
+   "correct": 45,
+   "costUsd": 1.5855660000000003
+  },
+  {
+   "config": "anthropic/claude-sonnet-5.5|single-high",
+   "model": "anthropic/claude-sonnet-5.5",
+   "harness": "single-high",
+   "planned": 60,
+   "done": 60,
+   "correct": 54,
+   "costUsd": 2.325696
+  },
+  {
+   "config": "openai/gpt-4o-mini|single-default",
+   "model": "openai/gpt-4o-mini",
+   "harness": "single-default",
+   "planned": 120,
+   "done": 120,
+   "correct": 6,
+   "costUsd": 0.08791350000000003
+  },
+  {
+   "config": "openai/gpt-4.1-nano|single-default",
+   "model": "openai/gpt-4.1-nano",
+   "harness": "single-default",
+   "planned": 120,
+   "done": 120,
+   "correct": 7,
+   "costUsd": 0.14912115999999995
+  },
+  {
+   "config": "openai/gpt-5-nano|single-low",
+   "model": "openai/gpt-5-nano",
+   "harness": "single-low",
+   "planned": 60,
+   "done": 60,
+   "correct": 19,
+   "costUsd": 0.06744635
+  },
+  {
+   "config": "openai/gpt-5-nano|single-high",
+   "model": "openai/gpt-5-nano",
+   "harness": "single-high",
+   "planned": 60,
+   "done": 60,
+   "correct": 30,
+   "costUsd": 0.5328163900000001
+  },
+  {
+   "config": "openai/gpt-5.4-nano|single-low",
+   "model": "openai/gpt-5.4-nano",
+   "harness": "single-low",
+   "planned": 60,
+   "done": 60,
+   "correct": 36,
+   "costUsd": 0.2632596
+  },
+  {
+   "config": "openai/gpt-5.4-nano|single-high",
+   "model": "openai/gpt-5.4-nano",
+   "harness": "single-high",
+   "planned": 60,
+   "done": 60,
+   "correct": 48,
+   "costUsd": 0.9519470999999998
+  },
+  {
+   "config": "openai/gpt-5.6-luna|single-low",
+   "model": "openai/gpt-5.6-luna",
+   "harness": "single-low",
+   "planned": 60,
+   "done": 60,
+   "correct": 29,
+   "costUsd": 0.14531475000000002
+  },
+  {
+   "config": "openai/gpt-5.6-luna|single-high",
+   "model": "openai/gpt-5.6-luna",
+   "harness": "single-high",
+   "planned": 60,
+   "done": 60,
+   "correct": 54,
+   "costUsd": 0.56042235
+  },
+  {
+   "config": "openai/gpt-4o|single-default",
+   "model": "openai/gpt-4o",
+   "harness": "single-default",
+   "planned": 60,
+   "done": 60,
+   "correct": 3,
+   "costUsd": 0.6803174999999999
+  },
+  {
+   "config": "openai/gpt-4.1|single-default",
+   "model": "openai/gpt-4.1",
+   "harness": "single-default",
+   "planned": 30,
+   "done": 30,
+   "correct": 11,
+   "costUsd": 1.0655080000000001
+  },
+  {
+   "config": "openai/gpt-5|single-low",
+   "model": "openai/gpt-5",
+   "harness": "single-low",
+   "planned": 30,
+   "done": 30,
+   "correct": 25,
+   "costUsd": 2.208085
+  },
+  {
+   "config": "openai/gpt-5.2|single-low",
+   "model": "openai/gpt-5.2",
+   "harness": "single-low",
+   "planned": 30,
+   "done": 30,
+   "correct": 26,
+   "costUsd": 1.861685
+  },
+  {
+   "config": "openai/gpt-5.4|single-low",
+   "model": "openai/gpt-5.4",
+   "harness": "single-low",
+   "planned": 30,
+   "done": 30,
+   "correct": 25,
+   "costUsd": 1.4370550000000002
+  },
+  {
+   "config": "openai/gpt-6-sol|single-low",
+   "model": "openai/gpt-6-sol",
+   "harness": "single-low",
+   "planned": 60,
+   "done": 60,
+   "correct": 49,
+   "costUsd": 0.8720114999999998
+  },
+  {
+   "config": "openai/gpt-6-sol|single-high",
+   "model": "openai/gpt-6-sol",
+   "harness": "single-high",
+   "planned": 60,
+   "done": 60,
+   "correct": 55,
+   "costUsd": 1.7898815000000003
+  },
+  {
+   "config": "google/gemini-2.5-flash|single-low",
+   "model": "google/gemini-2.5-flash",
+   "harness": "single-low",
+   "planned": 30,
+   "done": 30,
+   "correct": 8,
+   "costUsd": 1.0897805999999997
+  },
+  {
+   "config": "google/gemini-3-flash|single-low",
+   "model": "google/gemini-3-flash",
+   "harness": "single-low",
+   "planned": 60,
+   "done": 60,
+   "correct": 28,
+   "costUsd": 0.6834435000000001
+  },
+  {
+   "config": "google/gemini-3.6-flash|single-low",
+   "model": "google/gemini-3.6-flash",
+   "harness": "single-low",
+   "planned": 60,
+   "done": 60,
+   "correct": 45,
+   "costUsd": 1.6593089999999995
+  },
+  {
+   "config": "google/gemini-3.7-flash|single-low",
+   "model": "google/gemini-3.7-flash",
+   "harness": "single-low",
+   "planned": 60,
+   "done": 60,
+   "correct": 51,
+   "costUsd": 1.1621039999999998
+  }
+ ]
+}

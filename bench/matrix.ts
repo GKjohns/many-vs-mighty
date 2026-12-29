@@ -68,7 +68,8 @@ export const STRETCH_PLAN: Record<string, Arm> = {
   [G + 'gemini-4-carbon']: { low: 1, late: true }
 }
 
-export interface ConfigPlan { model: string, harness: string, trials: number, late?: boolean }
+/** `half` (gen set only): instances 01 and 02 of every family x level instead of all four */
+export interface ConfigPlan { model: string, harness: string, trials: number, late?: boolean, half?: boolean }
 
 export function mainMatrix(plan: Record<string, Arm> = TRIMMED): ConfigPlan[] {
   const out: ConfigPlan[] = []
