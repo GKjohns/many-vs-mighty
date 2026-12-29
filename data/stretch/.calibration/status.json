@@ -1,0 +1,22 @@
+{
+ "phase": "done",
+ "startedAt": 1798504423897,
+ "updatedAt": 1798504504880,
+ "plannedCalls": 1,
+ "doneCalls": 21,
+ "inFlight": 0,
+ "errors": 0,
+ "spendUsd": 3.0850947,
+ "capUsd": 6,
+ "cells": [
+  {
+   "config": "anthropic/claude-opus-5.6|single-high",
+   "model": "anthropic/claude-opus-5.6",
+   "harness": "single-high",
+   "planned": 1,
+   "done": 1,
+   "correct": 1,
+   "costUsd": 0.211652
+  }
+ ]
+}

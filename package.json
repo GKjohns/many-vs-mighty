@@ -1,0 +1,43 @@
+{
+  "name": "many-vs-mighty",
+  "description": "When does one frontier LLM call beat many cheaper calls in a harness? A cost and latency benchmark with a viewer.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "lint": "eslint .",
+    "typecheck": "nuxt typecheck",
+    "bench": "tsx bench/run.ts --phase main",
+    "bench:dry": "tsx bench/run.ts --phase main --dry",
+    "bench:check": "tsx bench/tasks/check.ts",
+    "bench:sql": "tsx bench/query.ts"
+  },
+  "dependencies": {
+    "@iconify-json/lucide": "^1.2.168",
+    "@iconify-json/simple-icons": "^1.2.107",
+    "@nuxt/ui": "^4.13.3",
+    "ai": "^7.1.21",
+    "d3-scale": "^4.0.3",
+    "d3-shape": "^3.2.1",
+    "nuxt": "^4.7.1",
+    "p-limit": "^7.3.3",
+    "tailwindcss": "^4.3.5",
+    "undici": "^8.14.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@nuxt/eslint": "^1.17.0",
+    "@types/d3-scale": "^4.0.9",
+    "@types/d3-shape": "^3.2.0",
+    "@types/node": "^22.20.8",
+    "eslint": "^10.17.0",
+    "eslint-plugin-better-tailwindcss": "^4.12.0",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "vue-tsc": "^3.4.3"
+  }
+}

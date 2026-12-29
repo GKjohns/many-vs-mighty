@@ -1,0 +1,88 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+@theme static {
+  --font-sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace;
+}
+
+@layer theme {
+  :root,
+  .light {
+    --ui-container: 90rem;
+
+    /* Chart roles. Colour = price tier only (three validated, all-pairs-safe hues). Light steps. */
+    --viz-big: #257de0;
+    --viz-mid: #f47230;
+    --viz-small: #00b894;
+    --viz-grid: #e7e7e7;
+    --viz-axis: #c2c2c2;
+    --viz-ink-2: #666666;
+    --viz-good: #0aac23;
+    --viz-bad: #dc3c3d;
+
+    /* Sequential blue, 0% -> 100% accuracy */
+    --seq-0: #cce3fd; --seq-1: #b6d5f8; --seq-2: #9dc8f7; --seq-3: #84b9f3; --seq-4: #6aabf1;
+    --seq-5: #519ced; --seq-6: #338ced; --seq-7: #257de0; --seq-8: #2370cd; --seq-9: #1b64be;
+    --seq-10: #1757ac; --seq-11: #0f4a96; --seq-12: #0e3d7e;
+    --seq-fg-0: #191919; --seq-fg-1: #191919; --seq-fg-2: #191919; --seq-fg-3: #191919; --seq-fg-4: #191919;
+    --seq-fg-5: #191919; --seq-fg-6: #ffffff; --seq-fg-7: #ffffff; --seq-fg-8: #ffffff; --seq-fg-9: #ffffff;
+    --seq-fg-10: #ffffff; --seq-fg-11: #ffffff; --seq-fg-12: #ffffff;
+  }
+
+  .dark {
+    --ui-bg: var(--ui-color-neutral-950);
+
+    --viz-big: #338ced;
+    --viz-mid: #e76624;
+    --viz-small: #00a888;
+    --viz-grid: #26262a;
+    --viz-axis: #47474d;
+    --viz-ink-2: #9c9c9c;
+    --viz-good: #0aac23;
+    --viz-bad: #eb6263;
+
+    /* Same ramp, anchor flipped: near-surface = low */
+    --seq-0: #0e3d7e; --seq-1: #0f4a96; --seq-2: #1757ac; --seq-3: #1b64be; --seq-4: #2370cd;
+    --seq-5: #257de0; --seq-6: #338ced; --seq-7: #519ced; --seq-8: #6aabf1; --seq-9: #84b9f3;
+    --seq-10: #9dc8f7; --seq-11: #b6d5f8; --seq-12: #cce3fd;
+    --seq-fg-0: #efefef; --seq-fg-1: #efefef; --seq-fg-2: #efefef; --seq-fg-3: #efefef; --seq-fg-4: #ffffff;
+    --seq-fg-5: #ffffff; --seq-fg-6: #0b0b0b; --seq-fg-7: #0b0b0b; --seq-fg-8: #0b0b0b; --seq-fg-9: #0b0b0b;
+    --seq-fg-10: #0b0b0b; --seq-fg-11: #0b0b0b; --seq-fg-12: #0b0b0b;
+  }
+}
+
+/* Chart text wears text tokens, never the series colour */
+@utility viz-tick {
+  font-size: 11px;
+  fill: var(--viz-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+@utility viz-axis-title {
+  font-size: 11px;
+  fill: var(--viz-ink-2);
+}
+@utility viz-ref-label {
+  font-size: 11px;
+  fill: var(--ui-text-toned);
+  font-variant-numeric: tabular-nums;
+}
+@utility viz-direct {
+  font-size: 11px;
+  fill: var(--ui-text-toned);
+  paint-order: stroke;
+  stroke: var(--ui-bg);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+@utility viz-value {
+  font-size: 10.5px;
+  fill: var(--ui-text-highlighted);
+  font-variant-numeric: tabular-nums;
+  paint-order: stroke;
+  stroke: var(--ui-bg);
+  stroke-width: 3px;
+}
+@utility viz-fade {
+  transition: opacity 120ms ease;
+}

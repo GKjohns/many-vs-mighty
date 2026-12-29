@@ -1,0 +1,340 @@
+[
+ {
+  "id": "logic-K9-00",
+  "family": "logic",
+  "level": 9,
+  "seed": 3274936448,
+  "prompt": "There are 4 houses in a row, numbered 1 to 4 from left to right. Each house has exactly one resident. Every resident has a different value for each of these attributes:\n- name: Hugo, Alice, Farid, Carla\n- job: lawyer, tailor, painter, farmer\n- hobby: surfing, reading, chess, pottery\n- pet: rabbit, owl, goat, cat\n\n\"Next to\" means in an adjacent house. \"Immediately to the left of\" means in the adjacent house with the lower number. \"Somewhere to the left of\" means in any house with a lower number.\n\nClues:\n1. The chess enthusiast lives somewhere to the left of the owl owner.\n2. There is exactly one house between The pottery enthusiast and the chess enthusiast.\n3. There is exactly one house between The painter and the pottery enthusiast.\n4. Hugo is the tailor.\n5. The tailor lives somewhere to the left of the pottery enthusiast.\n6. The rabbit owner lives somewhere to the left of the farmer.\n7. The owl owner lives somewhere to the left of the cat owner.\n8. Carla is not the lawyer.\n9. Alice lives somewhere to the left of the pottery enthusiast.\n10. The surfing enthusiast lives next to the cat owner.\n\nThe clues do NOT determine a single arrangement. An arrangement assigns every value of every attribute to a house (each house gets exactly one value of each attribute). Two arrangements are different if any house differs in any attribute. Exactly how many different complete arrangements satisfy all the clues?\n\nYou may show working, but you MUST finish with a final line in exactly this format:\nANSWER: <integer>\nFormat example (not the real answer): ANSWER: 17",
+  "answer": "20",
+  "meta": {
+   "ladder": 9,
+   "kind": "count",
+   "houses": 4,
+   "categories": 4,
+   "clues": 10,
+   "solutions": 20
+  }
+ },
+ {
+  "id": "logic-K9-01",
+  "family": "logic",
+  "level": 9,
+  "seed": 3291714067,
+  "prompt": "There are 4 houses in a row, numbered 1 to 4 from left to right. Each house has exactly one resident. Every resident has a different value for each of these attributes:\n- name: Ines, Greta, Dmitri, Alice\n- drink: cider, lemonade, soda, coffee\n- pet: owl, rabbit, fish, parrot\n- job: nurse, tailor, pilot, chef\n\n\"Next to\" means in an adjacent house. \"Immediately to the left of\" means in the adjacent house with the lower number. \"Somewhere to the left of\" means in any house with a lower number.\n\nClues:\n1. Alice is not the rabbit owner.\n2. Greta lives immediately to the left of the owl owner.\n3. There is exactly one house between Dmitri and the chef.\n4. The tailor lives in house 3.\n5. The cider drinker lives next to the parrot owner.\n6. Ines lives next to the fish owner.\n7. Dmitri lives somewhere to the left of the soda drinker.\n8. The coffee drinker lives somewhere to the left of the rabbit owner.\n\nThe clues do NOT determine a single arrangement. An arrangement assigns every value of every attribute to a house (each house gets exactly one value of each attribute). Two arrangements are different if any house differs in any attribute. Exactly how many different complete arrangements satisfy all the clues?\n\nYou may show working, but you MUST finish with a final line in exactly this format:\nANSWER: <integer>\nFormat example (not the real answer): ANSWER: 17",
+  "answer": "26",
+  "meta": {
+   "ladder": 9,
+   "kind": "count",
+   "houses": 4,
+   "categories": 4,
+   "clues": 8,
+   "solutions": 26
+  }
+ },
+ {
+  "id": "logic-K10-00",
+  "family": "logic",
+  "level": 10,
+  "seed": 1417119622,
+  "prompt": "There are 5 houses in a row, numbered 1 to 5 from left to right. Each house has exactly one resident. Every resident has a different value for each of these attributes:\n- name: Greta, Carla, Bruno, Elena, Ines\n- pet: dog, horse, cat, owl, rabbit\n- drink: juice, milk, tea, cider, cocoa\n- house colour: red, black, blue, white, green\n\n\"Next to\" means in an adjacent house. \"Immediately to the left of\" means in the adjacent house with the lower number. \"Somewhere to the left of\" means in any house with a lower number.\n\nClues:\n1. There is exactly one house between The rabbit owner and the white-house resident.\n2. The juice drinker does not live in house 2.\n3. Elena is not the horse owner.\n4. The green-house resident does not live in house 5.\n5. The rabbit owner lives immediately to the left of the black-house resident.\n6. The rabbit owner lives somewhere to the left of the milk drinker.\n7. Elena lives somewhere to the left of the cocoa drinker.\n8. Ines is not the red-house resident.\n9. Bruno lives somewhere to the left of the cocoa drinker.\n10. The cider drinker is the white-house resident.\n11. Elena lives somewhere to the left of the white-house resident.\n12. There is exactly one house between Greta and Elena.\n13. There is exactly one house between The cider drinker and the milk drinker.\n14. Carla lives somewhere to the left of the red-house resident.\n\nThe clues do NOT determine a single arrangement. An arrangement assigns every value of every attribute to a house (each house gets exactly one value of each attribute). Two arrangements are different if any house differs in any attribute. Exactly how many different complete arrangements satisfy all the clues?\n\nYou may show working, but you MUST finish with a final line in exactly this format:\nANSWER: <integer>\nFormat example (not the real answer): ANSWER: 17",
+  "answer": "36",
+  "meta": {
+   "ladder": 10,
+   "kind": "count",
+   "houses": 5,
+   "categories": 4,
+   "clues": 14,
+   "solutions": 36
+  }
+ },
+ {
+  "id": "logic-K10-01",
+  "family": "logic",
+  "level": 10,
+  "seed": 1433897241,
+  "prompt": "There are 5 houses in a row, numbered 1 to 5 from left to right. Each house has exactly one resident. Every resident has a different value for each of these attributes:\n- name: Ines, Alice, Bruno, Farid, Greta\n- house colour: orange, white, purple, red, pink\n- job: doctor, nurse, pilot, farmer, painter\n- pet: cat, dog, owl, fish, rabbit\n\n\"Next to\" means in an adjacent house. \"Immediately to the left of\" means in the adjacent house with the lower number. \"Somewhere to the left of\" means in any house with a lower number.\n\nClues:\n1. The pilot lives next to the fish owner.\n2. The doctor lives somewhere to the left of the pilot.\n3. The painter is not the owl owner.\n4. Alice is not the painter.\n5. Alice lives somewhere to the left of Farid.\n6. Ines is not the cat owner.\n7. Alice lives immediately to the left of Ines.\n8. Greta lives somewhere to the left of the nurse.\n9. Bruno lives somewhere to the left of the pink-house resident.\n10. The pink-house resident lives next to the cat owner.\n11. The orange-house resident lives somewhere to the left of the farmer.\n12. The red-house resident is the farmer.\n13. The rabbit owner lives somewhere to the left of Greta.\n14. The red-house resident lives next to the doctor.\n15. The painter lives somewhere to the left of the orange-house resident.\n16. The purple-house resident does not live in house 4.\n\nThe clues do NOT determine a single arrangement. An arrangement assigns every value of every attribute to a house (each house gets exactly one value of each attribute). Two arrangements are different if any house differs in any attribute. Exactly how many different complete arrangements satisfy all the clues?\n\nYou may show working, but you MUST finish with a final line in exactly this format:\nANSWER: <integer>\nFormat example (not the real answer): ANSWER: 17",
+  "answer": "29",
+  "meta": {
+   "ladder": 10,
+   "kind": "count",
+   "houses": 5,
+   "categories": 4,
+   "clues": 16,
+   "solutions": 29
+  }
+ },
+ {
+  "id": "logic-K11-00",
+  "family": "logic",
+  "level": 11,
+  "seed": 991453693,
+  "prompt": "There are 5 houses in a row, numbered 1 to 5 from left to right. Each house has exactly one resident. Every resident has a different value for each of these attributes:\n- name: Alice, Bruno, Greta, Hugo, Carla\n- drink: soda, cocoa, juice, water, cider\n- job: farmer, nurse, tailor, baker, lawyer\n- hobby: surfing, reading, chess, pottery, knitting\n- house colour: blue, black, orange, green, pink\n\n\"Next to\" means in an adjacent house. \"Immediately to the left of\" means in the adjacent house with the lower number. \"Somewhere to the left of\" means in any house with a lower number.\n\nClues:\n1. The tailor is not the surfing enthusiast.\n2. The blue-house resident lives immediately to the left of the farmer.\n3. Greta lives somewhere to the left of the pottery enthusiast.\n4. Bruno is not the blue-house resident.\n5. Carla is not the cider drinker.\n6. Hugo is not the green-house resident.\n7. Greta is not the soda drinker.\n8. The tailor lives next to the black-house resident.\n9. Greta lives next to the knitting enthusiast.\n10. The pink-house resident lives somewhere to the left of the blue-house resident.\n11. There is exactly one house between The farmer and the orange-house resident.\n12. Bruno lives somewhere to the left of the reading enthusiast.\n13. The orange-house resident lives somewhere to the left of the water drinker.\n14. The orange-house resident lives somewhere to the left of the juice drinker.\n15. The chess enthusiast does not live in house 3.\n16. There is exactly one house between The water drinker and the blue-house resident.\n17. The juice drinker does not live in house 3.\n18. Carla lives somewhere to the left of the soda drinker.\n19. There is exactly one house between The baker and the reading enthusiast.\n\nThe clues do NOT determine a single arrangement. An arrangement assigns every value of every attribute to a house (each house gets exactly one value of each attribute). Two arrangements are different if any house differs in any attribute. Exactly how many different complete arrangements satisfy all the clues?\n\nYou may show working, but you MUST finish with a final line in exactly this format:\nANSWER: <integer>\nFormat example (not the real answer): ANSWER: 17",
+  "answer": "80",
+  "meta": {
+   "ladder": 11,
+   "kind": "count",
+   "houses": 5,
+   "categories": 5,
+   "clues": 19,
+   "solutions": 80
+  }
+ },
+ {
+  "id": "logic-K11-01",
+  "family": "logic",
+  "level": 11,
+  "seed": 974676074,
+  "prompt": "There are 5 houses in a row, numbered 1 to 5 from left to right. Each house has exactly one resident. Every resident has a different value for each of these attributes:\n- name: Carla, Bruno, Ines, Hugo, Greta\n- pet: turtle, parrot, cat, fish, goat\n- job: pilot, tailor, lawyer, farmer, doctor\n- hobby: reading, archery, fishing, surfing, chess\n- drink: soda, cocoa, coffee, tea, cider\n\n\"Next to\" means in an adjacent house. \"Immediately to the left of\" means in the adjacent house with the lower number. \"Somewhere to the left of\" means in any house with a lower number.\n\nClues:\n1. The parrot owner lives somewhere to the left of Carla.\n2. The tea drinker lives somewhere to the left of the pilot.\n3. The surfing enthusiast does not live in house 5.\n4. The chess enthusiast lives somewhere to the left of the soda drinker.\n5. The fish owner lives next to the cocoa drinker.\n6. The fish owner lives somewhere to the left of the surfing enthusiast.\n7. The tailor lives next to the chess enthusiast.\n8. There is exactly one house between The doctor and the lawyer.\n9. The fishing enthusiast is the soda drinker.\n10. The parrot owner lives immediately to the left of the surfing enthusiast.\n11. The soda drinker lives next to the cocoa drinker.\n12. The turtle owner is the coffee drinker.\n13. Ines lives next to the fish owner.\n14. The tea drinker lives somewhere to the left of the goat owner.\n15. There is exactly one house between Greta and the doctor.\n16. Bruno lives immediately to the left of the tailor.\n\nThe clues do NOT determine a single arrangement. An arrangement assigns every value of every attribute to a house (each house gets exactly one value of each attribute). Two arrangements are different if any house differs in any attribute. Exactly how many different complete arrangements satisfy all the clues?\n\nYou may show working, but you MUST finish with a final line in exactly this format:\nANSWER: <integer>\nFormat example (not the real answer): ANSWER: 17",
+  "answer": "98",
+  "meta": {
+   "ladder": 11,
+   "kind": "count",
+   "houses": 5,
+   "categories": 5,
+   "clues": 16,
+   "solutions": 98
+  }
+ },
+ {
+  "id": "logic-K12-00",
+  "family": "logic",
+  "level": 12,
+  "seed": 4046067072,
+  "prompt": "There are 6 houses in a row, numbered 1 to 6 from left to right. Each house has exactly one resident. Every resident has a different value for each of these attributes:\n- name: Alice, Dmitri, Hugo, Bruno, Ines, Elena\n- job: farmer, painter, lawyer, baker, pilot, nurse\n- pet: rabbit, parrot, cat, fish, horse, dog\n- house colour: white, yellow, black, orange, red, blue\n- hobby: golf, fishing, pottery, running, reading, surfing\n\n\"Next to\" means in an adjacent house. \"Immediately to the left of\" means in the adjacent house with the lower number. \"Somewhere to the left of\" means in any house with a lower number.\n\nClues:\n1. The blue-house resident lives somewhere to the left of Ines.\n2. The white-house resident does not live in house 4.\n3. Bruno lives somewhere to the left of the fish owner.\n4. Elena is not the running enthusiast.\n5. The dog owner lives somewhere to the left of the golf enthusiast.\n6. The golf enthusiast does not live in house 2.\n7. The pottery enthusiast does not live in house 5.\n8. The fish owner lives somewhere to the left of the orange-house resident.\n9. Ines is not the red-house resident.\n10. There is exactly one house between The nurse and the black-house resident.\n11. The rabbit owner is not the red-house resident.\n12. Alice is not the lawyer.\n13. Bruno does not live in house 3.\n14. The pilot lives somewhere to the left of the fishing enthusiast.\n15. Alice is not the fish owner.\n16. The farmer is not the white-house resident.\n17. Ines is not the farmer.\n18. The black-house resident lives somewhere to the left of the cat owner.\n19. Bruno is not the running enthusiast.\n20. The pilot lives somewhere to the left of Bruno.\n21. The nurse lives somewhere to the left of the reading enthusiast.\n22. The orange-house resident is not the reading enthusiast.\n23. The painter is not the orange-house resident.\n24. The horse owner lives next to the white-house resident.\n25. Dmitri is not the dog owner.\n26. The golf enthusiast lives somewhere to the left of the pottery enthusiast.\n27. The farmer is not the red-house resident.\n28. The yellow-house resident is not the reading enthusiast.\n29. Elena is not the pottery enthusiast.\n30. Alice lives next to the farmer.\n31. The black-house resident lives somewhere to the left of Elena.\n32. There is exactly one house between The dog owner and the reading enthusiast.\n33. Dmitri is not the running enthusiast.\n34. The parrot owner lives somewhere to the left of the rabbit owner.\n35. The yellow-house resident does not live in house 2.\n36. The rabbit owner does not live in house 5.\n37. The reading enthusiast lives somewhere to the left of Alice.\n38. The farmer is not the dog owner.\n39. The horse owner lives somewhere to the left of the red-house resident.\n40. There is exactly one house between The lawyer and the fishing enthusiast.\n41. The horse owner is not the reading enthusiast.\n42. The red-house resident is not the running enthusiast.\n43. The lawyer does not live in house 2.\n\nThe clues do NOT determine a single arrangement. An arrangement assigns every value of every attribute to a house (each house gets exactly one value of each attribute). Two arrangements are different if any house differs in any attribute. Exactly how many different complete arrangements satisfy all the clues?\n\nYou may show working, but you MUST finish with a final line in exactly this format:\nANSWER: <integer>\nFormat example (not the real answer): ANSWER: 17",
+  "answer": "73",
+  "meta": {
+   "ladder": 12,
+   "kind": "count",
+   "houses": 6,
+   "categories": 5,
+   "clues": 43,
+   "solutions": 73
+  }
+ },
+ {
+  "id": "logic-K12-01",
+  "family": "logic",
+  "level": 12,
+  "seed": 4062844691,
+  "prompt": "There are 6 houses in a row, numbered 1 to 6 from left to right. Each house has exactly one resident. Every resident has a different value for each of these attributes:\n- name: Farid, Dmitri, Elena, Ines, Carla, Bruno\n- pet: fish, dog, turtle, owl, cat, horse\n- hobby: fishing, chess, reading, knitting, running, archery\n- drink: tea, coffee, milk, juice, soda, water\n- house colour: purple, pink, black, orange, white, red\n\n\"Next to\" means in an adjacent house. \"Immediately to the left of\" means in the adjacent house with the lower number. \"Somewhere to the left of\" means in any house with a lower number.\n\nClues:\n1. The water drinker lives somewhere to the left of the orange-house resident.\n2. The tea drinker lives somewhere to the left of the water drinker.\n3. The archery enthusiast lives somewhere to the left of the knitting enthusiast.\n4. The red-house resident lives somewhere to the left of Carla.\n5. The horse owner lives somewhere to the left of Carla.\n6. The coffee drinker is not the purple-house resident.\n7. The fish owner lives next to the orange-house resident.\n8. Ines lives immediately to the left of the reading enthusiast.\n9. Bruno lives somewhere to the left of the soda drinker.\n10. The orange-house resident lives somewhere to the left of the turtle owner.\n11. Farid is not the cat owner.\n12. The black-house resident lives somewhere to the left of the red-house resident.\n13. The pink-house resident lives somewhere to the left of the running enthusiast.\n14. The cat owner lives somewhere to the left of the coffee drinker.\n15. Farid lives somewhere to the left of the fishing enthusiast.\n16. The tea drinker is not the black-house resident.\n17. The turtle owner is not the white-house resident.\n18. The knitting enthusiast is not the pink-house resident.\n19. Dmitri is not the orange-house resident.\n20. The cat owner lives somewhere to the left of the owl owner.\n21. Farid is not the milk drinker.\n22. The white-house resident does not live in house 4.\n23. There is exactly one house between The knitting enthusiast and the soda drinker.\n24. The owl owner lives somewhere to the left of the running enthusiast.\n25. The owl owner is not the knitting enthusiast.\n26. There is exactly one house between The milk drinker and the white-house resident.\n27. The pink-house resident does not live in house 5.\n28. Carla lives somewhere to the left of the orange-house resident.\n29. The black-house resident lives somewhere to the left of the milk drinker.\n30. Farid is not the coffee drinker.\n\nThe clues do NOT determine a single arrangement. An arrangement assigns every value of every attribute to a house (each house gets exactly one value of each attribute). Two arrangements are different if any house differs in any attribute. Exactly how many different complete arrangements satisfy all the clues?\n\nYou may show working, but you MUST finish with a final line in exactly this format:\nANSWER: <integer>\nFormat example (not the real answer): ANSWER: 17",
+  "answer": "140",
+  "meta": {
+   "ladder": 12,
+   "kind": "count",
+   "houses": 6,
+   "categories": 5,
+   "clues": 30,
+   "solutions": 140
+  }
+ },
+ {
+  "id": "optimize-K9-00",
+  "family": "optimize",
+  "level": 9,
+  "seed": 936777577,
+  "prompt": "Consider subsets of these items (each item at most once), subject to all the constraints below.\n\nitem | weight | value | category\nI1 | 14 | 37 | food\nI2 | 20 | 43 | tools\nI3 | 23 | 59 | tools\nI4 | 22 | 41 | optics\nI5 | 8 | 20 | optics\nI6 | 9 | 21 | food\nI7 | 14 | 43 | food\nI8 | 22 | 49 | food\nI9 | 24 | 56 | food\nI10 | 22 | 60 | food\nI11 | 16 | 45 | tools\nI12 | 23 | 54 | food\n\nConstraints:\n- Total weight must be at most 98.\n- At most 2 items from category tools.\n- At most 4 items from category food.\n- At most 1 item from category optics.\n- I9 and I2 cannot both be chosen.\n- I11 and I6 cannot both be chosen.\n- I11 can only be chosen if I10 is also chosen.\n\nA subset is feasible if it satisfies every constraint above. Exactly how many different feasible subsets have a total value of at least 244?\n\nYou may show working, but you MUST finish with a final line in exactly this format:\nANSWER: <integer>\nFormat example (not the real answer): ANSWER: 23",
+  "answer": "25",
+  "meta": {
+   "ladder": 9,
+   "kind": "count",
+   "items": 12,
+   "threshold": 244,
+   "optimum": 264,
+   "count": 25,
+   "volume": false
+  }
+ },
+ {
+  "id": "optimize-K9-01",
+  "family": "optimize",
+  "level": 9,
+  "seed": 919999958,
+  "prompt": "Consider subsets of these items (each item at most once), subject to all the constraints below.\n\nitem | weight | value | category\nI1 | 20 | 29 | tools\nI2 | 18 | 49 | optics\nI3 | 17 | 36 | tools\nI4 | 10 | 24 | optics\nI5 | 23 | 39 | optics\nI6 | 21 | 49 | optics\nI7 | 8 | 21 | food\nI8 | 22 | 42 | food\nI9 | 23 | 38 | tools\nI10 | 8 | 23 | tools\nI11 | 6 | 21 | tools\nI12 | 15 | 23 | food\n\nConstraints:\n- Total weight must be at most 86.\n- At most 3 items from category tools.\n- At most 2 items from category food.\n- At most 2 items from category optics.\n- I6 and I1 cannot both be chosen.\n- I7 and I8 cannot both be chosen.\n- I1 can only be chosen if I7 is also chosen.\n\nA subset is feasible if it satisfies every constraint above. Exactly how many different feasible subsets have a total value of at least 181?\n\nYou may show working, but you MUST finish with a final line in exactly this format:\nANSWER: <integer>\nFormat example (not the real answer): ANSWER: 23",
+  "answer": "33",
+  "meta": {
+   "ladder": 9,
+   "kind": "count",
+   "items": 12,
+   "threshold": 181,
+   "optimum": 201,
+   "count": 33,
+   "volume": false
+  }
+ },
+ {
+  "id": "optimize-K10-00",
+  "family": "optimize",
+  "level": 10,
+  "seed": 171773049,
+  "prompt": "Consider subsets of these items (each item at most once), subject to all the constraints below.\n\nitem | weight | volume | value | category\nI1 | 15 | 5 | 26 | food\nI2 | 7 | 2 | 15 | medical\nI3 | 24 | 9 | 61 | tools\nI4 | 10 | 3 | 28 | tools\nI5 | 10 | 5 | 28 | medical\nI6 | 12 | 11 | 23 | medical\nI7 | 23 | 5 | 62 | tools\nI8 | 11 | 3 | 18 | optics\nI9 | 15 | 9 | 40 | optics\nI10 | 22 | 14 | 50 | tools\nI11 | 16 | 11 | 32 | tools\nI12 | 15 | 11 | 38 | medical\nI13 | 4 | 5 | 5 | tools\nI14 | 11 | 3 | 19 | tools\nI15 | 8 | 2 | 18 | optics\n\nConstraints:\n- Total weight must be at most 90.\n- Total volume must be at most 43.\n- At most 4 items from category tools.\n- At most 1 item from category food.\n- At most 2 items from category optics.\n- At most 2 items from category medical.\n- I14 and I4 cannot both be chosen.\n- I1 and I13 cannot both be chosen.\n- I9 and I10 cannot both be chosen.\n- I4 can only be chosen if I12 is also chosen.\n- I14 can only be chosen if I3 is also chosen.\n\nA subset is feasible if it satisfies every constraint above. Exactly how many different feasible subsets have a total value of at least 215?\n\nYou may show working, but you MUST finish with a final line in exactly this format:\nANSWER: <integer>\nFormat example (not the real answer): ANSWER: 23",
+  "answer": "44",
+  "meta": {
+   "ladder": 10,
+   "kind": "count",
+   "items": 15,
+   "threshold": 215,
+   "optimum": 235,
+   "count": 44,
+   "volume": true
+  }
+ },
+ {
+  "id": "optimize-K10-01",
+  "family": "optimize",
+  "level": 10,
+  "seed": 154995430,
+  "prompt": "Consider subsets of these items (each item at most once), subject to all the constraints below.\n\nitem | weight | volume | value | category\nI1 | 6 | 3 | 12 | medical\nI2 | 11 | 9 | 17 | optics\nI3 | 24 | 9 | 46 | medical\nI4 | 15 | 10 | 33 | optics\nI5 | 20 | 7 | 60 | tools\nI6 | 12 | 6 | 31 | tools\nI7 | 12 | 3 | 19 | medical\nI8 | 15 | 8 | 22 | tools\nI9 | 22 | 7 | 56 | optics\nI10 | 21 | 12 | 44 | food\nI11 | 9 | 14 | 29 | tools\nI12 | 20 | 2 | 42 | medical\nI13 | 9 | 13 | 22 | food\nI14 | 4 | 14 | 13 | optics\nI15 | 18 | 3 | 35 | food\n\nConstraints:\n- Total weight must be at most 98.\n- Total volume must be at most 49.\n- At most 2 items from category tools.\n- At most 2 items from category food.\n- At most 2 items from category optics.\n- At most 2 items from category medical.\n- I14 and I12 cannot both be chosen.\n- I15 and I5 cannot both be chosen.\n- I10 and I1 cannot both be chosen.\n- I1 can only be chosen if I2 is also chosen.\n- I4 can only be chosen if I14 is also chosen.\n\nA subset is feasible if it satisfies every constraint above. Exactly how many different feasible subsets have a total value of at least 214?\n\nYou may show working, but you MUST finish with a final line in exactly this format:\nANSWER: <integer>\nFormat example (not the real answer): ANSWER: 23",
+  "answer": "52",
+  "meta": {
+   "ladder": 10,
+   "kind": "count",
+   "items": 15,
+   "threshold": 214,
+   "optimum": 235,
+   "count": 52,
+   "volume": true
+  }
+ },
+ {
+  "id": "optimize-K11-00",
+  "family": "optimize",
+  "level": 11,
+  "seed": 742369122,
+  "prompt": "Consider subsets of these items (each item at most once), subject to all the constraints below.\n\nitem | weight | volume | value | category\nI1 | 24 | 14 | 57 | food\nI2 | 3 | 5 | 8 | optics\nI3 | 22 | 5 | 53 | food\nI4 | 10 | 3 | 28 | tools\nI5 | 24 | 13 | 45 | medical\nI6 | 23 | 3 | 38 | optics\nI7 | 4 | 3 | 11 | food\nI8 | 20 | 5 | 52 | medical\nI9 | 3 | 14 | 12 | tools\nI10 | 9 | 13 | 15 | food\nI11 | 10 | 9 | 31 | optics\nI12 | 13 | 11 | 22 | medical\nI13 | 22 | 2 | 41 | food\nI14 | 8 | 6 | 26 | medical\nI15 | 21 | 9 | 52 | optics\nI16 | 23 | 4 | 58 | medical\nI17 | 11 | 6 | 31 | medical\nI18 | 20 | 2 | 42 | tools\n\nConstraints:\n- Total weight must be at most 107.\n- Total volume must be at most 57.\n- At most 2 items from category tools.\n- At most 3 items from category food.\n- At most 2 items from category optics.\n- At most 3 items from category medical.\n- I16 and I5 cannot both be chosen.\n- I5 and I17 cannot both be chosen.\n- I6 and I10 cannot both be chosen.\n- I17 and I13 cannot both be chosen.\n- I11 can only be chosen if I14 is also chosen.\n- I8 can only be chosen if I6 is also chosen.\n\nA subset is feasible if it satisfies every constraint above. Exactly how many different feasible subsets have a total value of at least 259?\n\nYou may show working, but you MUST finish with a final line in exactly this format:\nANSWER: <integer>\nFormat example (not the real answer): ANSWER: 23",
+  "answer": "165",
+  "meta": {
+   "ladder": 11,
+   "kind": "count",
+   "items": 18,
+   "threshold": 259,
+   "optimum": 283,
+   "count": 165,
+   "volume": true
+  }
+ },
+ {
+  "id": "optimize-K11-01",
+  "family": "optimize",
+  "level": 11,
+  "seed": 759146741,
+  "prompt": "Consider subsets of these items (each item at most once), subject to all the constraints below.\n\nitem | weight | volume | value | category\nI1 | 5 | 7 | 12 | food\nI2 | 10 | 15 | 27 | optics\nI3 | 5 | 8 | 7 | tools\nI4 | 13 | 14 | 18 | optics\nI5 | 12 | 12 | 26 | medical\nI6 | 15 | 4 | 37 | tools\nI7 | 3 | 12 | 4 | medical\nI8 | 5 | 3 | 15 | optics\nI9 | 20 | 9 | 53 | medical\nI10 | 6 | 14 | 18 | medical\nI11 | 10 | 7 | 30 | medical\nI12 | 8 | 4 | 25 | food\nI13 | 22 | 12 | 50 | medical\nI14 | 20 | 9 | 33 | tools\nI15 | 8 | 15 | 18 | medical\nI16 | 5 | 10 | 16 | tools\nI17 | 20 | 8 | 36 | food\nI18 | 20 | 4 | 45 | medical\n\nConstraints:\n- Total weight must be at most 78.\n- Total volume must be at most 70.\n- At most 2 items from category tools.\n- At most 2 items from category food.\n- At most 2 items from category optics.\n- At most 4 items from category medical.\n- I2 and I9 cannot both be chosen.\n- I9 and I7 cannot both be chosen.\n- I13 and I17 cannot both be chosen.\n- I4 and I13 cannot both be chosen.\n- I2 can only be chosen if I14 is also chosen.\n- I5 can only be chosen if I4 is also chosen.\n\nA subset is feasible if it satisfies every constraint above. Exactly how many different feasible subsets have a total value of at least 191?\n\nYou may show working, but you MUST finish with a final line in exactly this format:\nANSWER: <integer>\nFormat example (not the real answer): ANSWER: 23",
+  "answer": "181",
+  "meta": {
+   "ladder": 11,
+   "kind": "count",
+   "items": 18,
+   "threshold": 191,
+   "optimum": 212,
+   "count": 181,
+   "volume": true
+  }
+ },
+ {
+  "id": "optimize-K12-00",
+  "family": "optimize",
+  "level": 12,
+  "seed": 2553588587,
+  "prompt": "There are 11 cities, C1 to C11. Travel costs are one-way and not symmetric: the table gives the cost of going FROM the row city TO the column city.\n\nfrom\\to | C1 | C2 | C3 | C4 | C5 | C6 | C7 | C8 | C9 | C10 | C11\nC1 | - | 11 | 41 | 24 | 98 | 62 | 55 | 17 | 16 | 28 | 59\nC2 | 89 | - | 15 | 92 | 72 | 87 | 40 | 20 | 55 | 32 | 33\nC3 | 44 | 16 | - | 45 | 33 | 42 | 46 | 30 | 38 | 91 | 96\nC4 | 54 | 85 | 10 | - | 30 | 69 | 21 | 39 | 70 | 11 | 63\nC5 | 79 | 33 | 17 | 18 | - | 88 | 83 | 84 | 74 | 66 | 83\nC6 | 18 | 70 | 36 | 67 | 23 | - | 37 | 98 | 78 | 97 | 66\nC7 | 74 | 32 | 94 | 34 | 11 | 93 | - | 56 | 50 | 37 | 59\nC8 | 86 | 69 | 96 | 87 | 76 | 97 | 66 | - | 50 | 26 | 98\nC9 | 66 | 48 | 83 | 93 | 60 | 43 | 45 | 18 | - | 64 | 56\nC10 | 79 | 92 | 46 | 90 | 97 | 94 | 66 | 68 | 53 | - | 51\nC11 | 58 | 16 | 34 | 87 | 46 | 40 | 38 | 83 | 10 | 52 | -\n\nA tour starts at C1, visits every other city exactly once, and returns to C1. What is the minimum possible total cost of a tour?\n\nYou may show working, but you MUST finish with a final line in exactly this format:\nANSWER: <integer>\nFormat example (not the real answer): ANSWER: 412",
+  "answer": "257",
+  "meta": {
+   "ladder": 12,
+   "kind": "tsp",
+   "cities": 11,
+   "optimum": 257,
+   "nearestNeighbour": 322
+  }
+ },
+ {
+  "id": "optimize-K12-01",
+  "family": "optimize",
+  "level": 12,
+  "seed": 2536810968,
+  "prompt": "There are 11 cities, C1 to C11. Travel costs are one-way and not symmetric: the table gives the cost of going FROM the row city TO the column city.\n\nfrom\\to | C1 | C2 | C3 | C4 | C5 | C6 | C7 | C8 | C9 | C10 | C11\nC1 | - | 93 | 43 | 88 | 95 | 98 | 23 | 51 | 87 | 88 | 53\nC2 | 36 | - | 58 | 34 | 21 | 76 | 52 | 87 | 22 | 13 | 96\nC3 | 12 | 59 | - | 71 | 84 | 81 | 18 | 10 | 51 | 24 | 91\nC4 | 53 | 70 | 97 | - | 91 | 92 | 61 | 27 | 42 | 19 | 95\nC5 | 53 | 72 | 74 | 17 | - | 27 | 83 | 83 | 74 | 33 | 47\nC6 | 35 | 27 | 88 | 40 | 70 | - | 61 | 22 | 41 | 98 | 70\nC7 | 46 | 12 | 63 | 33 | 85 | 66 | - | 24 | 92 | 71 | 82\nC8 | 41 | 74 | 31 | 17 | 55 | 68 | 53 | - | 33 | 70 | 74\nC9 | 12 | 63 | 22 | 93 | 81 | 17 | 13 | 34 | - | 49 | 20\nC10 | 80 | 88 | 91 | 33 | 45 | 66 | 19 | 59 | 69 | - | 51\nC11 | 88 | 36 | 76 | 14 | 51 | 13 | 48 | 80 | 89 | 54 | -\n\nA tour starts at C1, visits every other city exactly once, and returns to C1. What is the minimum possible total cost of a tour?\n\nYou may show working, but you MUST finish with a final line in exactly this format:\nANSWER: <integer>\nFormat example (not the real answer): ANSWER: 412",
+  "answer": "245",
+  "meta": {
+   "ladder": 12,
+   "kind": "tsp",
+   "cities": 11,
+   "optimum": 245,
+   "nearestNeighbour": 412
+  }
+ },
+ {
+  "id": "optimize-K13-00",
+  "family": "optimize",
+  "level": 13,
+  "seed": 3747704764,
+  "prompt": "There are 14 cities, C1 to C14. Travel costs are one-way and not symmetric: the table gives the cost of going FROM the row city TO the column city.\n\nfrom\\to | C1 | C2 | C3 | C4 | C5 | C6 | C7 | C8 | C9 | C10 | C11 | C12 | C13 | C14\nC1 | - | 46 | 91 | 39 | 67 | 47 | 29 | 90 | 59 | 26 | 51 | 13 | 57 | 95\nC2 | 64 | - | 85 | 86 | 19 | 58 | 77 | 82 | 65 | 38 | 49 | 82 | 74 | 44\nC3 | 63 | 29 | - | 12 | 30 | 30 | 87 | 92 | 60 | 61 | 12 | 45 | 99 | 60\nC4 | 73 | 94 | 52 | - | 45 | 55 | 32 | 20 | 70 | 86 | 90 | 56 | 10 | 98\nC5 | 92 | 18 | 57 | 73 | - | 24 | 66 | 89 | 59 | 19 | 68 | 13 | 70 | 22\nC6 | 40 | 25 | 57 | 53 | 73 | - | 98 | 42 | 41 | 72 | 17 | 88 | 89 | 12\nC7 | 19 | 77 | 54 | 99 | 95 | 20 | - | 96 | 42 | 99 | 14 | 53 | 51 | 34\nC8 | 85 | 47 | 58 | 61 | 23 | 87 | 97 | - | 30 | 51 | 10 | 89 | 60 | 31\nC9 | 94 | 73 | 67 | 84 | 21 | 86 | 42 | 39 | - | 94 | 95 | 80 | 98 | 65\nC10 | 25 | 64 | 53 | 93 | 31 | 66 | 37 | 61 | 77 | - | 67 | 91 | 34 | 37\nC11 | 38 | 57 | 32 | 57 | 86 | 43 | 34 | 56 | 38 | 73 | - | 77 | 52 | 10\nC12 | 45 | 30 | 52 | 92 | 27 | 85 | 72 | 74 | 97 | 53 | 75 | - | 99 | 98\nC13 | 58 | 49 | 90 | 93 | 57 | 74 | 14 | 66 | 71 | 30 | 39 | 36 | - | 94\nC14 | 62 | 91 | 28 | 24 | 78 | 75 | 38 | 92 | 83 | 90 | 92 | 73 | 57 | -\n\nA tour starts at C1, visits every other city exactly once, and returns to C1. What is the minimum possible total cost of a tour?\n\nYou may show working, but you MUST finish with a final line in exactly this format:\nANSWER: <integer>\nFormat example (not the real answer): ANSWER: 412",
+  "answer": "319",
+  "meta": {
+   "ladder": 13,
+   "kind": "tsp",
+   "cities": 14,
+   "optimum": 319,
+   "nearestNeighbour": 379
+  }
+ },
+ {
+  "id": "optimize-K13-01",
+  "family": "optimize",
+  "level": 13,
+  "seed": 3764482383,
+  "prompt": "There are 14 cities, C1 to C14. Travel costs are one-way and not symmetric: the table gives the cost of going FROM the row city TO the column city.\n\nfrom\\to | C1 | C2 | C3 | C4 | C5 | C6 | C7 | C8 | C9 | C10 | C11 | C12 | C13 | C14\nC1 | - | 12 | 15 | 31 | 38 | 49 | 98 | 85 | 88 | 86 | 84 | 77 | 81 | 32\nC2 | 73 | - | 67 | 87 | 58 | 21 | 86 | 20 | 21 | 71 | 68 | 10 | 28 | 78\nC3 | 71 | 55 | - | 42 | 66 | 11 | 64 | 26 | 38 | 99 | 66 | 22 | 27 | 52\nC4 | 13 | 29 | 65 | - | 63 | 22 | 68 | 58 | 91 | 96 | 47 | 63 | 27 | 91\nC5 | 11 | 93 | 66 | 23 | - | 93 | 80 | 15 | 66 | 33 | 85 | 10 | 56 | 87\nC6 | 23 | 82 | 90 | 95 | 97 | - | 42 | 95 | 32 | 81 | 23 | 61 | 57 | 48\nC7 | 10 | 24 | 35 | 41 | 56 | 53 | - | 19 | 66 | 71 | 65 | 99 | 21 | 43\nC8 | 66 | 82 | 48 | 42 | 75 | 25 | 80 | - | 63 | 21 | 38 | 65 | 15 | 84\nC9 | 22 | 42 | 13 | 24 | 88 | 50 | 32 | 78 | - | 89 | 85 | 77 | 41 | 24\nC10 | 85 | 91 | 95 | 90 | 95 | 72 | 60 | 63 | 36 | - | 65 | 22 | 20 | 56\nC11 | 53 | 73 | 84 | 12 | 60 | 73 | 71 | 40 | 93 | 88 | - | 78 | 79 | 43\nC12 | 16 | 51 | 83 | 84 | 58 | 93 | 24 | 66 | 98 | 33 | 19 | - | 46 | 31\nC13 | 12 | 49 | 99 | 17 | 48 | 22 | 81 | 71 | 26 | 35 | 74 | 20 | - | 65\nC14 | 66 | 49 | 21 | 41 | 54 | 18 | 70 | 26 | 87 | 59 | 29 | 52 | 83 | -\n\nA tour starts at C1, visits every other city exactly once, and returns to C1. What is the minimum possible total cost of a tour?\n\nYou may show working, but you MUST finish with a final line in exactly this format:\nANSWER: <integer>\nFormat example (not the real answer): ANSWER: 412",
+  "answer": "284",
+  "meta": {
+   "ladder": 13,
+   "kind": "tsp",
+   "cities": 14,
+   "optimum": 284,
+   "nearestNeighbour": 396
+  }
+ },
+ {
+  "id": "optimize-K15-00",
+  "family": "optimize",
+  "level": 15,
+  "seed": 2330559270,
+  "prompt": "Consider subsets of these items (each item at most once), subject to all the constraints below.\n\nitem | weight | volume | value | category\nI1 | 7 | 2 | 18 | medical\nI2 | 5 | 10 | 7 | medical\nI3 | 10 | 3 | 22 | food\nI4 | 3 | 10 | 11 | food\nI5 | 6 | 6 | 11 | optics\nI6 | 10 | 9 | 17 | food\nI7 | 12 | 4 | 29 | medical\nI8 | 22 | 8 | 64 | optics\nI9 | 10 | 11 | 24 | tools\nI10 | 8 | 9 | 27 | food\nI11 | 17 | 13 | 50 | optics\nI12 | 7 | 14 | 22 | optics\nI13 | 12 | 10 | 25 | optics\nI14 | 23 | 3 | 62 | food\nI15 | 23 | 4 | 57 | optics\nI16 | 8 | 11 | 18 | medical\nI17 | 21 | 8 | 49 | optics\nI18 | 7 | 9 | 18 | optics\nI19 | 17 | 6 | 38 | food\nI20 | 8 | 12 | 24 | optics\nI21 | 7 | 4 | 18 | medical\n\nConstraints:\n- Total weight must be at most 102.\n- Total volume must be at most 75.\n- At most 1 item from category tools.\n- At most 3 items from category food.\n- At most 5 items from category optics.\n- At most 3 items from category medical.\n- I11 and I18 cannot both be chosen.\n- I7 and I11 cannot both be chosen.\n- I1 and I18 cannot both be chosen.\n- I14 and I10 cannot both be chosen.\n- I12 and I18 cannot both be chosen.\n- I13 can only be chosen if I12 is also chosen.\n- I15 can only be chosen if I20 is also chosen.\n\nA subset is feasible if it satisfies every constraint above. Exactly how many different feasible subsets have a total value of at least 265?\n\nYou may show working, but you MUST finish with a final line in exactly this format:\nANSWER: <integer>\nFormat example (not the real answer): ANSWER: 23",
+  "answer": "1170",
+  "meta": {
+   "ladder": 15,
+   "kind": "count",
+   "items": 21,
+   "threshold": 265,
+   "optimum": 286,
+   "count": 1170,
+   "volume": true
+  }
+ },
+ {
+  "id": "logic-K13-00",
+  "family": "logic",
+  "level": 13,
+  "seed": 320119263,
+  "prompt": "There are 6 houses in a row, numbered 1 to 6 from left to right. Each house has exactly one resident. Every resident has a different value for each of these attributes:\n- name: Bruno, Hugo, Greta, Carla, Dmitri, Ines\n- drink: water, cider, coffee, milk, soda, cocoa\n- pet: horse, rabbit, goat, parrot, cat, turtle\n- hobby: fishing, chess, archery, knitting, golf, reading\n- house colour: green, purple, white, red, orange, pink\n\n\"Next to\" means in an adjacent house. \"Immediately to the left of\" means in the adjacent house with the lower number. \"Somewhere to the left of\" means in any house with a lower number.\n\nClues:\n1. Hugo is not the cocoa drinker.\n2. The cider drinker does not live in house 1.\n3. The reading enthusiast lives somewhere to the left of the green-house resident.\n4. The water drinker is not the parrot owner.\n5. The milk drinker lives somewhere to the left of the rabbit owner.\n6. The orange-house resident lives somewhere to the left of the archery enthusiast.\n7. The knitting enthusiast is not the red-house resident.\n8. Carla lives somewhere to the left of Bruno.\n9. The coffee drinker lives somewhere to the left of the knitting enthusiast.\n10. Ines is not the coffee drinker.\n11. The soda drinker is not the golf enthusiast.\n12. Bruno lives somewhere to the left of the milk drinker.\n13. There is exactly one house between The parrot owner and the reading enthusiast.\n14. Bruno lives somewhere to the left of the chess enthusiast.\n15. The milk drinker lives somewhere to the left of the cocoa drinker.\n16. The horse owner lives next to the cat owner.\n17. Greta lives next to the parrot owner.\n18. The reading enthusiast is not the orange-house resident.\n19. The golf enthusiast lives somewhere to the left of the coffee drinker.\n20. The water drinker is not the goat owner.\n21. The parrot owner lives somewhere to the left of the orange-house resident.\n22. Greta is not the soda drinker.\n23. There is exactly one house between The orange-house resident and the white-house resident.\n24. The red-house resident lives somewhere to the left of the reading enthusiast.\n25. Ines lives somewhere to the left of the orange-house resident.\n26. Bruno lives next to the cat owner.\n27. Carla is not the parrot owner.\n28. Ines is not the white-house resident.\n29. The soda drinker is not the parrot owner.\n30. Bruno is not the golf enthusiast.\n31. Hugo does not live in house 6.\n\nThe clues do NOT determine a single arrangement. An arrangement assigns every value of every attribute to a house (each house gets exactly one value of each attribute). Two arrangements are different if any house differs in any attribute. Exactly how many different complete arrangements satisfy all the clues?\n\nYou may show working, but you MUST finish with a final line in exactly this format:\nANSWER: <integer>\nFormat example (not the real answer): ANSWER: 17",
+  "answer": "3954",
+  "meta": {
+   "ladder": 13,
+   "kind": "count",
+   "houses": 6,
+   "categories": 5,
+   "clues": 31,
+   "solutions": 3954
+  }
+ },
+ {
+  "id": "optimize-K14-00",
+  "family": "optimize",
+  "level": 14,
+  "seed": 2296847005,
+  "prompt": "There are 17 cities, C1 to C17. Travel costs are one-way and not symmetric: the table gives the cost of going FROM the row city TO the column city.\n\nfrom\\to | C1 | C2 | C3 | C4 | C5 | C6 | C7 | C8 | C9 | C10 | C11 | C12 | C13 | C14 | C15 | C16 | C17\nC1 | - | 22 | 54 | 13 | 10 | 86 | 28 | 53 | 16 | 66 | 72 | 24 | 63 | 99 | 35 | 88 | 14\nC2 | 58 | - | 79 | 70 | 88 | 30 | 78 | 17 | 22 | 86 | 97 | 27 | 71 | 49 | 65 | 28 | 97\nC3 | 85 | 95 | - | 68 | 70 | 88 | 80 | 32 | 95 | 11 | 12 | 75 | 29 | 10 | 96 | 61 | 79\nC4 | 95 | 14 | 60 | - | 24 | 43 | 29 | 29 | 97 | 63 | 48 | 64 | 31 | 97 | 51 | 40 | 41\nC5 | 72 | 27 | 18 | 31 | - | 28 | 56 | 62 | 79 | 85 | 18 | 20 | 20 | 97 | 83 | 19 | 67\nC6 | 42 | 95 | 88 | 33 | 22 | - | 51 | 96 | 22 | 57 | 12 | 80 | 34 | 63 | 67 | 30 | 95\nC7 | 61 | 86 | 47 | 70 | 59 | 28 | - | 16 | 13 | 96 | 76 | 26 | 46 | 74 | 41 | 37 | 37\nC8 | 94 | 32 | 33 | 24 | 57 | 65 | 43 | - | 56 | 30 | 19 | 25 | 27 | 89 | 17 | 21 | 78\nC9 | 51 | 17 | 29 | 76 | 57 | 11 | 12 | 48 | - | 13 | 50 | 49 | 91 | 49 | 85 | 92 | 66\nC10 | 31 | 52 | 48 | 41 | 64 | 43 | 37 | 32 | 26 | - | 11 | 72 | 39 | 43 | 29 | 83 | 81\nC11 | 82 | 79 | 21 | 25 | 94 | 16 | 92 | 28 | 54 | 91 | - | 49 | 32 | 74 | 66 | 52 | 24\nC12 | 71 | 41 | 63 | 87 | 44 | 79 | 41 | 77 | 67 | 58 | 60 | - | 38 | 13 | 93 | 27 | 71\nC13 | 91 | 99 | 81 | 20 | 68 | 18 | 65 | 12 | 11 | 75 | 98 | 44 | - | 93 | 98 | 10 | 98\nC14 | 60 | 49 | 62 | 31 | 52 | 99 | 44 | 99 | 73 | 56 | 10 | 78 | 65 | - | 44 | 88 | 49\nC15 | 93 | 93 | 88 | 87 | 56 | 43 | 53 | 96 | 13 | 90 | 74 | 99 | 77 | 56 | - | 96 | 32\nC16 | 85 | 28 | 68 | 44 | 49 | 81 | 55 | 99 | 86 | 16 | 24 | 32 | 78 | 10 | 76 | - | 99\nC17 | 29 | 82 | 92 | 61 | 52 | 16 | 27 | 12 | 54 | 42 | 47 | 22 | 20 | 77 | 58 | 33 | -\n\nA tour starts at C1, visits every other city exactly once, and returns to C1. What is the minimum possible total cost of a tour?\n\nYou may show working, but you MUST finish with a final line in exactly this format:\nANSWER: <integer>\nFormat example (not the real answer): ANSWER: 412",
+  "answer": "298",
+  "meta": {
+   "ladder": 14,
+   "kind": "tsp",
+   "cities": 17,
+   "optimum": 298,
+   "nearestNeighbour": 362
+  }
+ }
+]

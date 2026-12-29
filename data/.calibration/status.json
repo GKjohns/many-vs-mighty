@@ -1,0 +1,22 @@
+{
+ "phase": "done",
+ "startedAt": 1798499887635,
+ "updatedAt": 1798500752368,
+ "plannedCalls": 2,
+ "doneCalls": 867,
+ "inFlight": 0,
+ "errors": 1,
+ "spendUsd": 9.178315626000002,
+ "capUsd": 10.2,
+ "cells": [
+  {
+   "config": "google/gemini-4-carbon|single-high",
+   "model": "google/gemini-4-carbon",
+   "harness": "single-high",
+   "planned": 2,
+   "done": 2,
+   "correct": 1,
+   "costUsd": 0.386276
+  }
+ ]
+}
